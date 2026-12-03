@@ -34,8 +34,6 @@
   .btn-ghost:hover{background:#fff;color:var(--ink)}
 
   /* Banner */
-  .xmas{background:var(--ink);color:#fff;text-align:center;font-size:.9rem;padding:.6rem 1rem}
-  .xmas a{color:#fff;font-weight:700;text-underline-offset:3px}
 
   /* Header */
   header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -120,18 +118,6 @@
   .how p{color:var(--muted)}
   @media(max-width:860px){.how{grid-template-columns:1fr}}
 
-  /* Voucher */
-  .voucher{background:linear-gradient(120deg,var(--red),#8f0508);color:#fff;border-radius:22px;padding:3.2rem;display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center;position:relative;overflow:hidden}
-  .voucher::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:40px solid rgba(255,255,255,.08)}
-  .voucher h2{font-size:clamp(2rem,4.5vw,3rem)}
-  .voucher p{color:#ffe1e1;margin:.8rem 0 1.6rem;max-width:520px}
-  .voucher .btn{background:#fff;color:var(--red)}
-  .gift{background:#fff;color:var(--ink);border-radius:16px;padding:1.6rem;transform:rotate(-3deg);box-shadow:0 25px 50px -20px rgba(0,0,0,.5);position:relative;z-index:1}
-  .gift .eyebrow{margin-bottom:.4rem}
-  .gift h4{font-size:2rem}
-  .gift .line{border-top:2px dashed var(--line);margin:1rem 0}
-  .gift small{color:var(--muted)}
-  @media(max-width:860px){.voucher{grid-template-columns:1fr;padding:2.2rem}}
 
   /* Areas + FAQ */
   .split{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem}
@@ -176,15 +162,12 @@
 </head>
 <body>
 
-<div class="xmas">🎁 Christmas gift vouchers now available. <a href="#voucher">Give a showroom finish this Christmas →</a></div>
-
 <header>
   <div class="wrap nav">
     <a href="#top" aria-label="Valetora home"><picture><source srcset="logo.webp" type="image/webp"><img src="logo.png" alt="Valetora Mobile Car Valeting" width="900" height="293"></picture></a>
     <ul>
       <li><a href="#packages">Packages</a></li>
       <li><a href="#specialist">Polish & Ceramic</a></li>
-      <li><a href="#voucher">Gift Vouchers</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <a href="#book" class="btn btn-red">Book a Valet</a>
@@ -323,25 +306,6 @@
     </div>
   </section>
 
-  <section id="voucher" style="padding-top:0">
-    <div class="wrap">
-      <div class="voucher">
-        <div>
-          <div class="eyebrow" style="color:#ffd2d2">Christmas gift vouchers</div>
-          <h2 class="display">Stuck on a gift? Give a car that feels brand new.</h2>
-          <p>The perfect present for the car lover in your life. Choose any package, from a Silver valet to a full ceramic coating, and we'll send you a gift voucher to give on Christmas Day.</p>
-          <a href="#book" class="btn" data-pkg="Gift Voucher">Order a Gift Voucher</a>
-        </div>
-        <div class="gift">
-          <div class="eyebrow">Gift voucher</div>
-          <h4 class="display">Platinum Valet</h4>
-          <div class="line"></div>
-          <small>Valid across Oxford & 30 miles · Valetora Mobile Car Valeting</small>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="faq" style="padding-top:0">
     <div class="wrap split">
       <div>
@@ -365,7 +329,6 @@
         <details><summary>Can you valet several cars at once?</summary><p>Yes. We can valet multiple cars at the same location on the same day, and we offer on-site fleet valeting for businesses.</p></details>
         <details><summary>How do I pay?</summary><p>Cash or card, payable on arrival.</p></details>
         <details><summary>How long does a valet take?</summary><p>It depends on the package and the condition of the car. We'll give you a time estimate when we confirm your booking.</p></details>
-        <details><summary>How do gift vouchers work?</summary><p>Choose a package and fill in the form with "Gift voucher" selected. We'll be in touch to arrange payment and send you the voucher to give as a gift.</p></details>
       </div>
     </div>
   </section>
@@ -395,11 +358,10 @@
             <option value="">Select…</option>
             <option>Silver</option><option>Gold</option><option>Platinum</option>
             <option>Stage 1 Machine Polish</option><option>Ceramic Coating</option>
-            <option>Gift Voucher</option><option>Not sure, please advise</option>
+            <option>Not sure, please advise</option>
           </select></div>
         <div><label for="car">Car make & model</label><input id="car" name="Car" placeholder="e.g. VW Golf"></div>
         <div><label for="date">Preferred date</label><input id="date" name="Preferred date" type="date"></div>
-        <div class="full"><label class="check"><input type="checkbox" name="Gift voucher" value="Yes" id="giftChk"> This is a Christmas gift voucher</label></div>
         <div class="full"><label for="msg">Anything else?</label><textarea id="msg" name="Message" placeholder="Condition of the car, access, extras you'd like…"></textarea></div>
         <div class="full"><button class="btn btn-red" type="submit">Send Booking Request</button></div>
         <p class="fine full">We'll only use your details to arrange your booking.</p>
@@ -437,7 +399,6 @@
     a.addEventListener("click",()=>{
       const pkg=a.dataset.pkg;
       document.getElementById("pkg").value=pkg;
-      document.getElementById("giftChk").checked=(pkg==="Gift Voucher");
       if(["Silver","Gold","Platinum"].includes(pkg)) document.getElementById("size").value=sizeOpts[currentSize];
     });
   });
