@@ -85,6 +85,11 @@
   .price small{font-size:.95rem;font-weight:500;color:var(--muted);letter-spacing:0}
   .tier .btn{margin-top:auto;justify-content:center}
   .tier .size-note{font-size:.85rem;color:var(--muted);margin:.5rem 0 1.6rem}
+  .incl{list-style:none;display:grid;gap:.55rem;margin:0 0 1.8rem;padding-top:1.3rem;border-top:1px solid var(--line);font-size:.94rem}
+  .incl li{display:flex;gap:.6rem;align-items:flex-start;color:var(--ink-2)}
+  .incl li::before{content:"";flex:0 0 16px;height:16px;margin-top:3px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/10px no-repeat}
+  .incl li.plus{font-weight:700;color:var(--ink)}
+  .incl li.plus::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/10px no-repeat}
   @media(max-width:860px){.tiers{grid-template-columns:1fr}}
 
   /* Specialist */
@@ -233,6 +238,7 @@
           <p class="desc">An essential refresh inside and out. Ideal for regular upkeep.</p>
           <div class="price" data-prices="75,85,95,105">£75</div>
           <p class="size-note">for a <span class="sz">small</span> car</p>
+          <ul class="incl"><li>Snow foam pre-wash & hand wash</li><li>Wheels & tyres cleaned</li><li>Tyre dressing</li><li>Windows cleaned inside & out</li><li>Interior vacuum: seats, floors & mats</li><li>Dashboard & interior trim wiped down</li></ul>
           <a href="#book" class="btn btn-red" data-pkg="Silver">Book Silver</a>
         </div>
         <div class="tier featured">
@@ -241,6 +247,7 @@
           <p class="desc">A full valet inside and out, for a properly clean car.</p>
           <div class="price" data-prices="105,115,125,135">£105</div>
           <p class="size-note">for a <span class="sz">small</span> car</p>
+          <ul class="incl"><li class="plus">Everything in Silver, plus:</li><li>Hand wax for gloss & protection</li><li>Alloy wheels deep cleaned</li><li>Door shuts, frames & sills cleaned</li><li>Interior clean & polish: dash, console & door cards</li><li>Floor mats deep cleaned</li><li>Glass & metal polished</li></ul>
           <a href="#book" class="btn btn-red" data-pkg="Gold">Book Gold</a>
         </div>
         <div class="tier">
@@ -248,6 +255,7 @@
           <p class="desc">Our most thorough valet, for a better-than-showroom finish.</p>
           <div class="price" data-prices="145,155,165,185">£145</div>
           <p class="size-note">for a <span class="sz">small</span> car</p>
+          <ul class="incl"><li class="plus">Everything in Gold, plus:</li><li>Dirt & stain removal on seats and carpets</li><li>Leather cleaned & conditioned</li><li>Interior & exterior trim cleaned and dressed</li><li>Paintwork hand polish</li><li>Tyre deep clean</li><li>Boot fully cleaned</li></ul>
           <a href="#book" class="btn btn-red" data-pkg="Platinum">Book Platinum</a>
         </div>
       </div>
