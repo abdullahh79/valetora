@@ -434,7 +434,7 @@
     });
   });
   // After submitting, come back to the thank-you page on this site
-  document.getElementById("nextUrl").value=location.origin+"/thanks.html";
+  document.getElementById("nextUrl").value=new URL("thanks.html",location.href).href.split("#")[0];
   document.getElementById("yr").textContent=new Date().getFullYear();
 </script>
 </body>
